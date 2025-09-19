@@ -1,0 +1,150 @@
+About Us:
+At THE PILLARS, we believe education is more than just learning—it's about inspiring curiosity, nurturing talent, and shaping futures. For 10 years, we have been committed to providing students with an enriching academic experience in a supportive environment where every learner can thrive.
+Our institution offers a blend of academic excellence, modern teaching methodologies, and holistic development, ensuring that students are prepared not only for their careers but also for life. With a dedicated team of educators, innovative programs, and a focus on values, we strive to empower our students to become confident, responsible, and future-ready leaders.
+Whether you are a parent seeking the right place for your child's growth, a student eager to explore opportunities, or a partner in education, we welcome you to be part of our vibrant learning community.
+Faculty Profiles:
+Sejal - Biology Faculty
+Hi, I'm Sejal, your Biology Faculty.
+
+Master's in Biotechnology from Panjab University
+Bachelor's in Life Sciences from Delhi University
+Rank 3 in PUCET
+CSIR NET Life Sciences and GATE XL Qualified
+
+Dolar - Chemistry Faculty
+Hi, I am Dolar, your guide for Chemistry.
+
+Master's in Chemistry (Honors) from Panjab University
+Bachelor's in Life Sciences from Delhi University
+GATE Qualified
+AIR 11 in GAT-B
+AIR 12 in PUCET Chemistry
+
+
+Create a modern, responsive static website for "THE PILLARS" educational institute with the following specifications:
+Website Structure & Pages:
+
+Home Page
+
+Hero section with institute banner image and compelling headline
+Institute logo prominently displayed
+Brief introduction to the institute
+Quick overview of courses offered
+Call-to-action buttons for enrollment/contact
+
+
+About Us Page
+
+Complete "About Us" content as provided
+Faculty section with individual profiles for Sejal and Dolar
+Placeholder images for faculty members (professional placeholder avatars)
+Vision and mission statements
+Years of experience highlight
+
+
+Courses Page
+
+Organized course listings in categorized sections:
+
+Foundation Courses: 8th/9th/10th CBSE/ICSE/Olympiad/NTSE/KVPY/All Competitive Exams
+Medical Stream: Pre-Medical (NEET-UG)/CBSE/ICSE/State Boards/B.Sc Nursing/CUET/PUCET/B.Sc Agriculture
+Non-Medical Stream: Maths/JEE Main+Advanced/NDA/BITSAT/CUET/PUCET/IISER/VITSAT/NATA
+Commerce Stream
+
+
+Each course with brief descriptions and key features
+
+
+Contact Page
+
+Contact inquiry form with these exact fields:
+
+Name (required, text input)
+School (text input)
+Standard (dropdown: 8th, 9th, 10th, 11th, 12th, Other)
+Stream (dropdown: Science, Commerce, Arts, Foundation)
+Course Interested (dropdown populated with available courses)
+Contact (required, phone number input with validation)
+Address (textarea)
+
+
+Form should send email to: sejallgoyall@gmail.com
+Include institute contact information and address placeholder
+Embedded Google Maps placeholder
+
+
+
+Technical Requirements:
+Theme Implementation:
+
+Implement proper dark/light theme toggle with smooth transitions
+Use CSS custom properties (variables) for theme colors
+Store theme preference in localStorage
+Default to light theme on first visit
+Theme toggle button in header/navigation
+
+Responsive Design:
+
+Mobile-first approach
+Breakpoints for:
+
+Mobile: 320px - 768px
+Tablet: 768px - 1024px
+Desktop: 1024px and above
+
+
+Flexible grid system using CSS Grid/Flexbox
+Responsive typography with clamp() or media queries
+Touch-friendly navigation for mobile devices
+Hamburger menu for mobile navigation
+
+Color Scheme:
+
+Light theme: Clean whites, soft blues, professional grays
+Dark theme: Deep blues/grays, accent colors, high contrast text
+Consistent color palette across all pages
+Accessibility-compliant contrast ratios
+
+Typography & Styling:
+
+Modern, readable fonts (Google Fonts: Inter, Roboto, or similar)
+Proper heading hierarchy (H1, H2, H3)
+Consistent spacing and margins
+Professional button designs with hover effects
+Card-based layout for course and faculty sections
+
+Form Functionality:
+
+Client-side form validation
+Required field indicators
+Success/error message handling
+EmailJS integration for sending emails to sejallgoyall@gmail.com
+Form sanitization and basic security measures
+
+Performance & Best Practices:
+
+Optimized images with proper alt tags
+Semantic HTML5 structure
+Clean, organized CSS (preferably external stylesheet)
+Minimal JavaScript for theme toggle and form handling
+SEO-friendly meta tags and structure
+Fast loading times
+Cross-browser compatibility
+
+Navigation:
+
+Sticky header with institute logo
+Clear menu structure: Home | About Us | Courses | Contact
+Breadcrumb navigation
+Footer with quick links and contact info
+
+Additional Features:
+
+Loading animations/transitions
+Smooth scrolling
+Back-to-top button
+Social media placeholders
+Testimonials section placeholder
+Image gallery placeholder for institute photos
+
+
