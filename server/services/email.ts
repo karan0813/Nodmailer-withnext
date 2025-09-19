@@ -1,11 +1,9 @@
 import { MailService } from '@sendgrid/mail';
 
-if (!process.env.SENDGRID_API_KEY) {
-  throw new Error("SENDGRID_API_KEY environment variable must be set");
+const mailService = process.env.SENDGRID_API_KEY ? new MailService() : null;
+if (mailService && process.env.SENDGRID_API_KEY) {
+  mailService.setApiKey(process.env.SENDGRID_API_KEY);
 }
-
-const mailService = new MailService();
-mailService.setApiKey(process.env.SENDGRID_API_KEY);
 
 interface EmailParams {
   to: string;
@@ -16,13 +14,18 @@ interface EmailParams {
 }
 
 export async function sendEmail(params: EmailParams): Promise<boolean> {
+  if (!mailService) {
+    console.warn('SendGrid not configured - email not sent');
+    return false;
+  }
+  
   try {
     await mailService.send({
       to: params.to,
       from: params.from,
       subject: params.subject,
-      text: params.text,
-      html: params.html,
+      text: params.text || undefined,
+      html: params.html || undefined,
     });
     return true;
   } catch (error) {
@@ -69,7 +72,7 @@ export function formatContactInquiryEmail(data: any): EmailParams {
 
   return {
     to: 'sejallgoyall@gmail.com',
-    from: process.env.SENDGRID_FROM_EMAIL || 'noreply@thepillars.edu',
+    from: (process.env.SENDGRID_FROM_EMAIL || 'noreply@thepillars.edu') as string,
     subject: `New Inquiry from ${data.name} - THE PILLARS`,
     text: textContent,
     html: htmlContent,

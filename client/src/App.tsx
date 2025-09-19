@@ -5,10 +5,10 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "./components/ThemeProvider";
 import { Layout } from "./components/Layout";
-import Home from "./pages/Home";
-import About from "./pages/About";
-import Courses from "./pages/Courses";
-import Contact from "./pages/Contact";
+import { Home } from "./pages/Home";
+import { About } from "./pages/About";
+import { Courses } from "./pages/Courses";
+import { Contact } from "./pages/Contact";
 import NotFound from "@/pages/not-found";
 
 function Router() {
