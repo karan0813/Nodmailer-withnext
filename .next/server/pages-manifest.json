@@ -1,0 +1,10 @@
+{
+  "/_app": "pages/_app.js",
+  "/_error": "pages/_error.js",
+  "/About": "pages/About.js",
+  "/Contact": "pages/Contact.js",
+  "/Courses": "pages/Courses.js",
+  "/not-found": "pages/not-found.js",
+  "/Home": "pages/Home.js",
+  "/_document": "pages/_document.js"
+}

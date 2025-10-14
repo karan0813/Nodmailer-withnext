@@ -4,11 +4,11 @@ import { Badge } from "@/components/ui/badge";
 export function About() {
   const facultyProfiles = [
     {
-      name: "Sejal",
+      name: "Sejalfdsfdsfdx",
       role: "Biology Faculty",
       introduction: "Hi, I'm Sejal, your Biology Faculty.",
       qualifications: [
-        "🎓 Master's in Biotechnology from Panjab University",
+        "🎓 Master's in Biotechnology from Punjab University",
         "🎓 Bachelor's in Life Sciences from Delhi University",
         "🏆 Rank 3 in PUCET",
         "🏅 CSIR NET Life Sciences and GATE XL Qualified"
@@ -25,6 +25,39 @@ export function About() {
         "🏅 GATE Qualified",
         "🏆 AIR 11 in GAT-B",
         "🏆 AIR 12 in PUCET Chemistry"
+      ],
+      avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+    },
+
+     {
+      name: "Narinder Kumar",
+      role: "Physics Faculty",
+      introduction: "Hi, I am Narinder, your guide for Physics.",
+      qualifications: [
+        "🎓 Master's in Physics",
+        "🎓Teaching Physics for 6 years",
+      ],
+      avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+    },
+    
+     {
+      name: "Ajay Kumar",
+      role: "Maths Faculty",
+      introduction: "Hi, I am Ajay, your guide for Maths.",
+      qualifications: [
+        "🎓 Master's in Maths",
+        "🎓Teaching Maths for 25 years",
+      ],
+      avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+    },
+
+       {
+      name: "Priti",
+      role: "Counsellor, guide , motivator",
+      introduction: "Hi, I am Priti, ",
+      qualifications: [
+        "🎓Btech in IT",
+        "🎓been Counsellor for  12 years ",
       ],
       avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
     }
