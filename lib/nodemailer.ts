@@ -20,19 +20,30 @@ interface EmailParams {
 }
 
 export async function sendEmail(params: EmailParams): Promise<boolean> {
+  console.log("SMTP_USER:", process.env.SMTP_USER ? "Set" : "Not set");
+  console.log("SMTP_PASS:", process.env.SMTP_PASS ? "Set" : "Not set");
+  console.log("SMTP_HOST:", process.env.SMTP_HOST || "smtp.gmail.com");
+  console.log("SMTP_PORT:", process.env.SMTP_PORT || "587");
+
   if (!process.env.SMTP_USER || !process.env.SMTP_PASS) {
     console.warn("SMTP not configured - email not sent");
     return false;
   }
 
   try {
-    await transporter.sendMail({
+    console.log("Attempting to send email to:", params.to);
+    console.log("From:", params.from);
+    console.log("Subject:", params.subject);
+
+    const result = await transporter.sendMail({
       from: params.from,
       to: params.to,
       subject: params.subject,
       text: params.text || undefined,
       html: params.html || undefined,
     });
+
+    console.log("Email sent successfully:", result.messageId);
     return true;
   } catch (error) {
     console.error("Nodemailer email error:", error);

@@ -14,14 +14,22 @@ const contactSchema = z.object({
 
 export async function POST(request: NextRequest) {
   try {
+    console.log("Contact API called");
     const body = await request.json();
+    console.log("Request body:", body);
 
     // Validate the request body
     const validatedData = contactSchema.parse(body);
+    console.log("Validated data:", validatedData);
 
     // Format and send email
+    console.log("Formatting email...");
     const emailParams = formatContactInquiryEmail(validatedData);
+    console.log("Email params:", emailParams);
+
+    console.log("Sending email...");
     const emailSent = await sendEmail(emailParams);
+    console.log("Email sent result:", emailSent);
 
     if (emailSent) {
       return NextResponse.json(

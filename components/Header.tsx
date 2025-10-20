@@ -30,65 +30,74 @@ export function Header() {
   const currentTheme = theme === "system" ? systemTheme : theme;
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-white dark:bg-gray-900 shadow-sm">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex h-16 items-center justify-between">
+    <header className="sticky top-0 z-50 w-full bg-white dark:bg-gray-900 shadow-xl border-b border-gray-200 dark:border-gray-700">
+      <div className="container">
+        <div className="flex h-16 sm:h-18 lg:h-20 items-center justify-between">
           {/* Logo */}
           <Link
             href="/"
-            className="flex items-center space-x-3"
+            className="group flex items-center space-x-3 sm:space-x-4 hover:scale-105 transition-all duration-300"
             data-testid="link-home-logo"
           >
-            <div className="h-10 w-10 rounded-full bg-blue-600 flex items-center justify-center">
-              <svg
-                className="h-6 w-6 text-white"
-                fill="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path d="M6 4h12v2H6V4zM8 6h8v12H8V6zm2 12h1v2h-1v-2zm3 0h1v2h-1v-2z" />
-              </svg>
+            <div className="relative">
+              <div className="h-10 w-10 sm:h-12 sm:w-12 lg:h-14 lg:w-14 rounded-xl overflow-hidden border-2 border-blue-600 shadow-lg group-hover:shadow-xl transition-all duration-300">
+                <img
+                  src="/image_1758300068483.png"
+                  alt="THE PILLARS Logo"
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                />
+              </div>
+              <div className="absolute -top-1 -right-1 w-3 h-3 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full animate-pulse"></div>
             </div>
-            <div>
-              <h1 className="text-xl font-bold text-gray-900 dark:text-white">THE PILLARS</h1>
-              <p className="text-xs text-gray-500 dark:text-gray-400">
+            <div className="hidden sm:block">
+              <h1 className="text-lg sm:text-xl lg:text-2xl font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300">
+                THE PILLARS
+              </h1>
+              <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 font-medium">
                 Excellence in Education
               </p>
+            </div>
+            <div className="block sm:hidden">
+              <h1 className="text-base font-bold text-gray-900 dark:text-white">
+                THE PILLARS
+              </h1>
             </div>
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-8">
+          <nav className="hidden md:flex items-center space-x-6 lg:space-x-8">
             {navigation.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="text-gray-700 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400 transition-colors font-medium"
+                className="text-sm lg:text-base font-medium text-gray-700 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-300 relative group"
                 data-testid={`link-nav-${item.name
                   .toLowerCase()
                   .replace(" ", "-")}`}
               >
                 {item.name}
+                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-600 group-hover:w-full transition-all duration-300"></span>
               </Link>
             ))}
           </nav>
 
           {/* Theme Toggle & Mobile Menu */}
-          <div className="flex items-center space-x-4">
+          <div className="flex items-center space-x-2 sm:space-x-4">
             <Button
               variant="ghost"
               size="icon"
               onClick={toggleTheme}
               data-testid="button-theme-toggle"
-              className="hover:bg-gray-100 dark:hover:bg-gray-800"
+              className="h-9 w-9 sm:h-10 sm:w-10 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors duration-300"
             >
               {mounted ? (
                 currentTheme === "light" ? (
-                  <Moon className="h-5 w-5" />
+                  <Moon className="h-4 w-4 sm:h-5 sm:w-5 text-gray-600 dark:text-gray-300" />
                 ) : (
-                  <Sun className="h-5 w-5" />
+                  <Sun className="h-4 w-4 sm:h-5 sm:w-5 text-gray-600 dark:text-gray-300" />
                 )
               ) : (
-                <Sun className="h-5 w-5" />
+                <Sun className="h-4 w-4 sm:h-5 sm:w-5 text-gray-600 dark:text-gray-300" />
               )}
               <span className="sr-only">Toggle theme</span>
             </Button>
@@ -97,11 +106,11 @@ export function Header() {
             <Button
               variant="ghost"
               size="icon"
-              className="md:hidden hover:bg-gray-100 dark:hover:bg-gray-800"
+              className="md:hidden h-9 w-9 sm:h-10 sm:w-10 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors duration-300"
               onClick={() => setIsMobileMenuOpen(true)}
               data-testid="button-mobile-menu"
             >
-              <Menu className="h-6 w-6" />
+              <Menu className="h-4 w-4 sm:h-5 sm:w-5 text-gray-600 dark:text-gray-300" />
               <span className="sr-only">Open menu</span>
             </Button>
           </div>
@@ -110,30 +119,41 @@ export function Header() {
 
       {/* Mobile Navigation */}
       <div
-        className={`mobile-menu md:hidden fixed inset-y-0 left-0 w-64 bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-gray-700 shadow-lg z-50 transform transition-transform duration-300 ease-in-out ${
+        className={`fixed inset-y-0 left-0 w-72 bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-gray-700 shadow-xl z-50 transform transition-transform duration-300 ease-in-out md:hidden ${
           isMobileMenuOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
         <div className="p-6">
           <div className="flex items-center justify-between mb-8">
-            <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Menu</h2>
+            <div className="flex items-center space-x-3">
+              <div className="h-8 w-8 rounded-lg overflow-hidden border border-blue-600">
+                <img
+                  src="/image_1758300068483.png"
+                  alt="THE PILLARS Logo"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <h2 className="text-lg font-bold text-gray-900 dark:text-white">
+                Menu
+              </h2>
+            </div>
             <Button
               variant="ghost"
               size="icon"
               onClick={() => setIsMobileMenuOpen(false)}
               data-testid="button-close-mobile-menu"
-              className="hover:bg-gray-100 dark:hover:bg-gray-800"
+              className="h-8 w-8 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg"
             >
-              <X className="h-6 w-6" />
+              <X className="h-4 w-4 text-gray-600 dark:text-gray-300" />
               <span className="sr-only">Close menu</span>
             </Button>
           </div>
-          <nav className="space-y-4">
+          <nav className="space-y-1">
             {navigation.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="block py-2 text-gray-700 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                className="block px-4 py-3 text-base font-medium text-gray-700 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg transition-colors duration-300"
                 onClick={() => setIsMobileMenuOpen(false)}
                 data-testid={`link-mobile-${item.name
                   .toLowerCase()
@@ -157,7 +177,3 @@ export function Header() {
     </header>
   );
 }
-
-
-
-

@@ -5,6 +5,9 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClientProvider } from "@/lib/queryClient";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { BackToTop } from "@/components/BackToTop";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -29,7 +32,14 @@ export default function RootLayout({
             enableSystem
             disableTransitionOnChange
           >
-            <TooltipProvider>{children}</TooltipProvider>
+            <TooltipProvider>
+              <div className="min-h-screen flex flex-col">
+                <Header />
+                <main className="flex-1">{children}</main>
+                <Footer />
+                <BackToTop />
+              </div>
+            </TooltipProvider>
           </ThemeProvider>
         </QueryClientProvider>
       </body>

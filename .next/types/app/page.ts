@@ -1,4 +1,4 @@
-// File: C:\Users\Podtech\Downloads\PillarsEd (3)\PillarsEd\app\page.tsx
+// File: E:\Git\EducationSite\app\page.tsx
 import * as entry from '../../../app/page.js'
 import type { ResolvingMetadata, ResolvingViewport } from 'next/dist/lib/metadata/types/metadata-interface.js'
 
